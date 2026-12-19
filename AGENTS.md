@@ -337,6 +337,13 @@ Dostarcza: `list-sections`, `get-documentation`, `svelte-autofixer`.
 - `pnpm add @inlang/paraglide-js` — ten projekt używa Wuchale
 - Raw `body` jako JSON w webhook handlerze — Stripe wymaga tekstu do weryfikacji sygnatury
 
+## Bramka Prawdy (weryfikacja faktów i źródeł)
+
+1. **Bilans wejść przed pracą (twardy STOP):** zanim zaczniesz pisać kod lub dokument, potwierdź, że masz fizycznie otwieralne źródła prawdy (pliki kodu/schematy, wyrenderowane plansze PNG i assety płótna, dokumentację API/prawną). Brak lub nieczytelne źródło (np. brak `support.js`, skan bez OCR, brak assetu) → zgłoś `STOP` i listę braków, nie zgaduj.
+2. **Dowody zakotwiczone w źródle (*evidence, not assertions*):** „zielone testy/build” nie wystarczą, jeśli nie testują zgodności ze źródłem prawdy (np. asercje Playwright przeciw `tokens.json`/`document.fonts`, dokładne cytaty/ID dla dokumentów). W podsumowaniu zawsze wskaż **co sprawdzono oraz czego NIE sprawdzono**.
+3. **Zakaz samokontroli w tym samym wątku przy wysokim ryzyku:** logikę/uprawnienia/płatności, zgodność z płótnem UI (pary `[plansza, aplikacja]`) oraz promocje do `knowledge-vault` (gdy `jev` da `audit: true`) zawsze sprawdza niezależny audytor w świeżym kontekście (`delegate_task` — Sol `medium`/`high` lub świeży weryfikator wizualny).
+4. **Duże paczki dokumentów PDF/DOCX (>5 plików):** nie ładuj setek stron w okno kontekstowe (*Lost in the Middle*) — użyj konwersji + lokalnego indeksu wyszukiwania (`doc_to_md.py` / `project_search.py` z `onosato-lab/scripts/zone-tools/`) i twardego bilansu źródeł.
+
 ## Higiena sekretów (okno `secret` / `request_secret`)
 
 Gdy Tomek wpisze klucz, token, hasło `sudo`, auth-key Tailscale lub inny sekret w bezpiecznym oknie `secret` (`request_secret`, w tym z `delivery: "file"`):
