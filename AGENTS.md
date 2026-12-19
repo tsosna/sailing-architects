@@ -337,6 +337,15 @@ Dostarcza: `list-sections`, `get-documentation`, `svelte-autofixer`.
 - `pnpm add @inlang/paraglide-js` — ten projekt używa Wuchale
 - Raw `body` jako JSON w webhook handlerze — Stripe wymaga tekstu do weryfikacji sygnatury
 
+## Higiena sekretów (okno `secret` / `request_secret`)
+
+Gdy Tomek wpisze klucz, token, hasło `sudo`, auth-key Tailscale lub inny sekret w bezpiecznym oknie `secret` (`request_secret`, w tym z `delivery: "file"`):
+1. **Nigdy** nie wypisuj wartości sekretu w czacie, logach, `docs/handoff.md`, plikach `.md` ani repozytoriach Git.
+2. **Natychmiast po jednorazowym użyciu usuń wszystkie ślady z dysku i cache T3:**
+   - trwale skasuj tymczasowy plik przekazany przez `request_secret` (`delivery: "file"`) oraz wszelkie kopie przesłane na zdalne hosty/VM (np. `/tmp/*secret*`, `/root/ts-*.key`) — używaj `trap 'rm -f "$SECRET_FILE"' EXIT` (na Linuxie `shred -u -z`, na macOS `rm -P`/`rm -f`),
+   - wyczyść ewentualne pliki sekretów odłożone w katalogach roboczych/cache T3 (`~/.t3/scratch/`, `~/.t3/userdata/antigravity-tmp/`, `/tmp/t3-*`) i upewnij się, że sekret nie trafił do `settings.json` ani historii powłoki.
+3. Potwierdź krótko w odpowiedzi: *„Sekret wykorzystany i usunięty z dysku/cache”*.
+
 <!-- convex-ai-start -->
 
 This project uses [Convex](https://convex.dev) as its backend.
